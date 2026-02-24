@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>RPi Sensor</title>
+</head>
+<body>
+  <h1>RPi Sensor BMP-280 Page</h1>
+
+  <p>Temperature: <b id="temp">--</b> °C</p>
+  <p>Pressure: <b id="pres">--</b> hPa</p>
+  <p>Last update: <span id="ts">--</span></p>
+<p> <H3>ERGASIA EMBEDDED SYSTEMS  MASTOREKA MARIA</H3></p>
+  <script>
+    async function update() {
+      try {
+        const res = await fetch("http-ip");
+        const data = await res.json();
+        document.getElementById("temp").textContent = data.temperature_c;
+        document.getElementById("pres").textContent = data.pressure_hpa;
+        document.getElementById("ts").textContent = new Date().toLocaleString();
+      } catch (e) {
+        document.getElementById("ts").textContent = "Error fetching data";
+      }
+    }
+
+    update();                 // immediate
+
+    setInterval(update, 120000); // every 2 minutes
+  </script>
+</body>
+</html>
+
